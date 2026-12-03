@@ -1,0 +1,139 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userEmail() {
+      return request.auth.token.get('email', '');
+    }
+
+    function isAdmin() {
+      return signedIn() && userEmail() == 'admin@pig.local';
+    }
+
+    function isEngineer() {
+      return signedIn() && userEmail() == 'inginer@pig.local';
+    }
+
+    function canRecord() {
+      return isAdmin() || isEngineer();
+    }
+
+    function sessionIsActive(sid) {
+      return get(/databases/$(database)/documents/sessions/$(sid)).data.status == 'active';
+    }
+
+    // Ordinea: un inginer poate inregistra un punct doar daca punctul anterior
+    // are deja ora. Sesiunile vechi, fara `prevPointId`, nu impun ordinea.
+    function previousPointRecorded(sid, pid) {
+      let prev = get(/databases/$(database)/documents/sessions/$(sid)/points/$(pid)).data.get('prevPointId', null);
+      return prev == null
+        || exists(/databases/$(database)/documents/sessions/$(sid)/records/$(prev));
+    }
+
+    match /config/{doc} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    match /zones/{zoneId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+
+      match /points/{pointId} {
+        allow read: if signedIn();
+        allow write: if isAdmin();
+      }
+    }
+
+    match /sessions/{sid} {
+      allow read: if signedIn();
+      allow create: if isAdmin() && request.resource.data.status == 'active';
+      allow update: if isAdmin()
+        && request.resource.data.zoneId == resource.data.zoneId
+        && request.resource.data.status in ['active', 'closed'];
+      allow delete: if false;
+
+      match /points/{pointId} {
+        allow read: if signedIn();
+        allow write: if isAdmin();
+      }
+
+      match /records/{pointId} {
+        allow read: if signedIn();
+
+        allow create: if canRecord()
+          && sessionIsActive(sid)
+          && (isAdmin() || previousPointRecorded(sid, pointId))
+          && request.resource.data.keys().hasOnly([
+               'passedAt', 'originalPassedAt', 'receivedAt', 'clientSentAt',
+               'enteredBy', 'enteredRole', 'deviceId', 'opId', 'manual'
+             ])
+          && request.resource.data.keys().hasAll([
+               'passedAt', 'originalPassedAt', 'receivedAt', 'clientSentAt',
+               'enteredBy', 'enteredRole', 'deviceId', 'opId', 'manual'
+             ])
+          && request.resource.data.passedAt is timestamp
+          && request.resource.data.originalPassedAt == request.resource.data.passedAt
+          && request.resource.data.receivedAt == request.time
+          && request.resource.data.clientSentAt is timestamp
+          && request.resource.data.enteredBy is string
+          && request.resource.data.enteredBy.size() > 0
+          && request.resource.data.enteredBy.size() <= 60
+          && request.resource.data.enteredRole == (isAdmin() ? 'admin' : 'engineer')
+          && request.resource.data.deviceId is string
+          && request.resource.data.opId is string
+          && request.resource.data.manual is bool;
+
+        allow update: if isAdmin()
+          && sessionIsActive(sid)
+          && request.resource.data.keys().hasOnly([
+               'passedAt', 'originalPassedAt', 'receivedAt', 'clientSentAt',
+               'enteredBy', 'enteredRole', 'deviceId', 'opId', 'manual',
+               'editedBy', 'editedAt'
+             ])
+          && request.resource.data.passedAt is timestamp
+          && request.resource.data.originalPassedAt == resource.data.originalPassedAt
+          && request.resource.data.opId == resource.data.opId;
+
+        allow delete: if isAdmin() && sessionIsActive(sid);
+      }
+
+      match /conflicts/{opId} {
+        allow read: if signedIn();
+        allow create: if canRecord();
+        allow update: if isAdmin();
+        allow delete: if false;
+      }
+
+      match /audit/{auditId} {
+        allow read: if isAdmin();
+        allow create: if isAdmin();
+        allow update, delete: if false;
+      }
+    }
+
+    // Arhiva de rapoarte: se adauga, nu se modifica si nu se sterge.
+    // Fiecare raport are un document cu datele lui si un document `files/xlsx` cu fisierul.
+    match /reports/{reportId} {
+      allow read: if signedIn();
+      allow create: if canRecord()
+        && request.resource.data.sizeBytes is int
+        && request.resource.data.sizeBytes < 900000
+        && request.resource.data.generatedAt == request.time;
+      allow update, delete: if false;
+
+      match /files/{fileId} {
+        allow read: if signedIn();
+        allow create: if canRecord()
+          && request.resource.data.bytes is bytes
+          && request.resource.data.bytes.size() < 900000;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

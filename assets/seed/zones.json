@@ -1,0 +1,236 @@
+{
+  "zones": [
+    {
+      "id": "sud-32",
+      "name": "Sud 32",
+      "description": "Conducta Ø 32” Cosmești – Onești",
+      "sortOrder": 1,
+      "points": [
+        {
+          "name": "M22 – Domnești, lângă PP473",
+          "positionM": 22291
+        },
+        {
+          "name": "M21 – Ruginești, lângă PP469",
+          "positionM": 24292
+        },
+        {
+          "name": "M20 – Ruginești (vii), lângă PP465",
+          "positionM": 26106
+        },
+        {
+          "name": "M19 – Ruginești (vii), lângă PP463",
+          "positionM": 28148
+        },
+        {
+          "name": "M18 – Ruginești (margine pădure), lângă BSD",
+          "positionM": 29864
+        },
+        {
+          "name": "M17 – Ruginești, lângă PP 455",
+          "positionM": 31542
+        },
+        {
+          "name": "M16 – Lunca Dochiei, amonte de BSD margine pădure",
+          "positionM": 33468
+        },
+        {
+          "name": "M15 – Lunca Dochiei, lângă BSD",
+          "positionM": 35218
+        },
+        {
+          "name": "M14 – Cornățel, lângă PP 447",
+          "positionM": 37063
+        },
+        {
+          "name": "M13 – RV 22 Tămășoaia",
+          "positionM": 40212
+        },
+        {
+          "name": "M12 – RV 20 Cotofănești",
+          "positionM": 41722
+        },
+        {
+          "name": "M11 – Cotofănești, lângă PP 430",
+          "positionM": 43030
+        },
+        {
+          "name": "M10 – Bâlca, lângă PP 426",
+          "positionM": 44903
+        },
+        {
+          "name": "M9 – Căiuți, margine drum balastieră",
+          "positionM": 46876
+        },
+        {
+          "name": "M8 – Căiuți, punct deviere conductă",
+          "positionM": 48644
+        },
+        {
+          "name": "M7 – Negoiești, aval de TA Vale Seacă",
+          "positionM": 50838
+        },
+        {
+          "name": "M6 – Negoiești, câmp, lângă PP 413",
+          "positionM": 52481
+        },
+        {
+          "name": "M5 – Negoiești, lângă PP 408, aval SPC",
+          "positionM": 54182
+        },
+        {
+          "name": "M4 – Bogdana (în curte biserică)",
+          "positionM": 56005
+        },
+        {
+          "name": "M3 – Rădeana, amonte ST DC Rădeana-Gutinaș",
+          "positionM": 58790
+        },
+        {
+          "name": "M2 – Răcăuți, margine drum de câmp",
+          "positionM": 61743
+        },
+        {
+          "name": "M1 – Andreșești, lângă PP 383",
+          "positionM": 63820
+        },
+        {
+          "name": "N.T. Onești – gară primire godevil",
+          "positionM": 65400
+        }
+      ]
+    },
+    {
+      "id": "sud-20",
+      "name": "Sud 20",
+      "description": "Conducta DN 500 Onești – Racova",
+      "sortOrder": 2,
+      "points": [
+        {
+          "name": "NT Onești – gară lansare PIG",
+          "positionM": 0
+        },
+        {
+          "name": "TA Oituz (zona Buhoci)",
+          "positionM": 981
+        },
+        {
+          "name": "Interconectare SRM Buhoci cu FI și FII (zona Buhoci)",
+          "positionM": 2279
+        },
+        {
+          "name": "RV 37 secționare (zona Perchiu)",
+          "positionM": 3789
+        },
+        {
+          "name": "ST DC 153 Onești – Caraclău",
+          "positionM": 5818
+        },
+        {
+          "name": "Caraclău sat",
+          "positionM": 8503
+        },
+        {
+          "name": "Caraclău pădure",
+          "positionM": 10494
+        },
+        {
+          "name": "TA Bârsănești (zona Gura Văii)",
+          "positionM": 12115
+        },
+        {
+          "name": "ST DN 11 Onești – Bacău (zona Helegiu)",
+          "positionM": 13911
+        },
+        {
+          "name": "ST DC 155 Helegiu – Poiana (zona Helegiu)",
+          "positionM": 15356
+        }
+      ]
+    },
+    {
+      "id": "batani-bogdanesti",
+      "name": "Bățani – Bogdănești",
+      "description": "Bățani – Bogdănești",
+      "sortOrder": 3,
+      "points": [
+        {
+          "name": "Interconectare Moghioroș",
+          "positionM": 58108
+        },
+        {
+          "name": "Pădure (unde se blochează)",
+          "positionM": 59158
+        },
+        {
+          "name": "Traversare aeriană TA 4 Râu Oituz, Oituz CV (Loți)",
+          "positionM": 60171
+        },
+        {
+          "name": "Traversare aeriană TA 12 Pârâul Fetei, Oituz CV",
+          "positionM": 62415
+        },
+        {
+          "name": "Traversare aeriană TA 30 Râu Oituz, Oituz CV",
+          "positionM": 65653
+        },
+        {
+          "name": "Traversare aeriană TA 40 Pârâul Cărpiniș, Poiana Sărată (aval SRMP Poiana Sărată)",
+          "positionM": 67832
+        },
+        {
+          "name": "Traversare aeriană TA 44 Râu Oituz, P. Sărată (aval tabără)",
+          "positionM": 69796
+        },
+        {
+          "name": "Traversare aeriană TA 50 Râu Oituz, P. Sărată",
+          "positionM": 71026
+        },
+        {
+          "name": "Traversare aeriană TA 52 Râu Oituz, P. Sărată",
+          "positionM": 73757
+        },
+        {
+          "name": "Traversare aeriană TA 56 Râu Oituz, Hârja (Margareta)",
+          "positionM": 75178
+        },
+        {
+          "name": "RV6 Hârja",
+          "positionM": 76898
+        },
+        {
+          "name": "Traversare aeriană TA 58 Râu Oituz, Hârja",
+          "positionM": 77458
+        },
+        {
+          "name": "Traversare aeriană TA 62 Râu Oituz, Piștoaia",
+          "positionM": 79501
+        },
+        {
+          "name": "Traversare aeriană TA 72 Râu Oituz, Ferăstrău amonte RV9",
+          "positionM": 81823
+        },
+        {
+          "name": "Traversare aeriană TA 80 Pârâu Leșunț, Ferăstrău",
+          "positionM": 84527
+        },
+        {
+          "name": "Pădure Leșunț (punct blocare PIG)",
+          "positionM": 85098
+        },
+        {
+          "name": "Traversare aeriană TA 88 Râu Oituz, Oituz Călcâi",
+          "positionM": 86652
+        },
+        {
+          "name": "Traversare aeriană TA 90 Oituz (stadion)",
+          "positionM": 90244
+        },
+        {
+          "name": "Gară primire Bogdănești",
+          "positionM": 90882
+        }
+      ]
+    }
+  ]
+}

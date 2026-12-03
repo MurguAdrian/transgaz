@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1097318443034",
+    "project_id": "transgaz-2026",
+    "storage_bucket": "transgaz-2026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1097318443034:android:0c421b1292a80d101809a3",
+        "android_client_info": {
+          "package_name": "ro.onesti.pigtracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5RVjxjbmV5HTg1-B6la6zpmihUvyowHg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
